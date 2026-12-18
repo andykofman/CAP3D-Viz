@@ -1,0 +1,350 @@
+---
+const url = (path: string) => path;
+---
+
+<section id="explorer" data-root={url('/geometry/')} aria-label="CAP3D geometry viewer">
+  <div class="chip-shell">
+    <div class="chip-tabs" role="group" aria-label="Explore geometry">
+      <button id="stack" aria-pressed="true">
+        Layers
+      </button>
+      <button id="crossings" aria-pressed="false">
+        Crossings
+      </button>
+      <button id="benchmark" aria-pressed="false">
+        10,000 blocks
+      </button>
+      <button id="restore">Reset</button>
+    </div>
+    <div class="chip-stage">
+      <canvas
+        tabindex="0"
+        width="1440"
+        height="790"
+        hidden
+        aria-label="Rotate with the arrow keys or drag. Select a conductor to see its dimensions."
+      ></canvas>
+      <noscript>
+        <img src={url('/geometry/cover.webp')} alt="Cutaway of three metal layers above a substrate" />
+      </noscript>
+      <div id="status" role="status">
+        Loading geometry…
+      </div>
+      <div class="chip-over">
+        <span id="count"></span>
+        <button id="plan">Top view</button>
+      </div>
+    </div>
+    <div class="chip-tray">
+      <div class="chip-line" id="pair-tools" hidden>
+        <div class="stepper">
+          <button id="prevpair" aria-label="Previous crossing">
+            ←
+          </button>
+          <span id="pair-name"></span>
+          <button id="nextpair" aria-label="Next crossing">
+            →
+          </button>
+        </div>
+        <button class="action" id="reveal">
+          Show the gap
+        </button>
+      </div>
+      <div class="chip-line" id="layer-tools">
+        <div class="chip-depth">
+          <label for="cut">
+            Slice height{' '}
+            <output id="height" for="cut">
+              52%
+            </output>
+          </label>
+          <input id="cut" type="range" min="1" max="100" value="52" />
+        </div>
+        <label class="check">
+          <input id="glass" type="checkbox" checked />
+          Insulation
+        </label>
+        <button class="action" id="overview" hidden>
+          Back to full model
+        </button>
+        <button class="action" id="focus-block" hidden>
+          Inspect a block
+        </button>
+        <button class="action" id="find">
+          Show a crossing
+        </button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+      <div id="inspect">
+        <label>
+          Layer
+          <select id="isolate">
+            <option value="">All layers</option>
+            <option>MET3</option>
+            <option>MET2</option>
+            <option>MET1</option>
+            <option>POLY1</option>
+          </select>
+        </label>
+        <label>
+          Wire
+          <select id="wire">
+            <option value="">Tap a wire or choose here</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="chip-source">
+    <span id="tally"></span>
+    <a id="source" class="more" href="https://github.com/andykofman/CAP3D-Viz/tree/main/examples">
+      Source geometry ↗
+    </a>
+  </div>
+</section>
+<script>
+  import { mountChip } from '@lib/chip';
+  const root = document.querySelector<HTMLElement>('#explorer');
+  if (root) {
+    root.querySelector('canvas')!.hidden = false;
+    mountChip(root);
+  }
+</script>
+<style>
+  #explorer {
+    margin: 28px 0 42px;
+    scroll-margin-top: 16px;
+  }
+  .chip-shell {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 896px);
+    background: #142524;
+    color: #f6f3e9;
+    --pad: clamp(12px, 2vw, 22px);
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .chip-shell [hidden] {
+    display: none !important;
+  }
+  .chip-tabs,
+  .chip-line,
+  .chip-over,
+  .chip-source,
+  #inspect,
+  .stepper,
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  .chip-tabs {
+    justify-content: start;
+    padding: 6px var(--pad);
+    gap: clamp(12px, 3vw, 29px);
+    border-bottom: 1px solid #ffffff1c;
+  }
+  .chip-shell button,
+  .chip-shell select {
+    font: inherit;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+    border: 0;
+    padding: 5px 0;
+    min-height: 42px;
+  }
+  .chip-shell button:hover {
+    color: #ffbf9d;
+  }
+  .chip-tabs button[aria-pressed='true'] {
+    color: #ffaf7e;
+    box-shadow: inset 0 -2px #ffaf7e;
+  }
+  #restore {
+    margin-left: auto;
+  }
+  #restore,
+  #plan {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .chip-stage {
+    position: relative;
+    background: #0e201f;
+  }
+  .chip-over {
+    position: absolute;
+    inset: 2px var(--pad) auto;
+    pointer-events: none;
+    font-size: 14px;
+    color: #d1dfd8;
+  }
+  #plan {
+    pointer-events: auto;
+  }
+  #status {
+    position: absolute;
+    inset: 43% 8% auto;
+    text-align: center;
+  }
+  .chip-stage canvas,
+  .chip-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  .chip-tray {
+    padding: 16px var(--pad);
+    border-top: 1px solid #ffffff1f;
+  }
+  .chip-depth {
+    flex: 1;
+    margin-right: 3%;
+    min-width: 0;
+  }
+  .chip-depth label,
+  .chip-depth input {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  input {
+    accent-color: #ffae7a;
+    cursor: pointer;
+  }
+  #cut {
+    height: 30px;
+  }
+  output {
+    float: right;
+    color: #ffba8b;
+    font-variant-numeric: tabular-nums;
+  }
+  .check {
+    gap: 7px;
+    cursor: pointer;
+  }
+  .check input {
+    margin: 0;
+    width: 17px;
+    height: 17px;
+  }
+  .chip-shell button.action {
+    color: #112120;
+    background: #ffad7d;
+    border-radius: 4px;
+    padding: 6px 17px;
+    font-weight: 600;
+  }
+  .chip-shell button:disabled {
+    opacity: 0.58;
+    cursor: default;
+  }
+  .chip-shell button.action:hover {
+    background: #ffca9e;
+  }
+  .stepper {
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stepper button {
+    width: 42px;
+    border: 1px solid #657b78;
+    border-radius: 4px;
+    font-size: 20px;
+  }
+  #hint {
+    color: #dce7df;
+    margin: 12px 0 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  #inspect {
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #ffffff24;
+  }
+  #inspect label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #bfcdcb;
+    min-width: 0;
+  }
+  .chip-shell select {
+    border: 1px solid #506562;
+    color: #f6f3e9;
+    background: #1f3432;
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-width: 0;
+  }
+  .chip-source {
+    font-size: 14px;
+    margin: 15px 0;
+    color: var(--c-ink-dim);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 620px) {
+    .chip-shell,
+    #hint {
+      font-size: 14px;
+    }
+    .chip-tabs {
+      font-size: clamp(12px, 3.6vw, 14px);
+      gap: clamp(8px, 3vw, 14px);
+    }
+    .chip-tray {
+      padding-block: 12px;
+    }
+    .chip-over {
+      font-size: 12px;
+    }
+    .chip-line {
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .chip-depth {
+      flex-basis: 100%;
+      margin: 0;
+    }
+    .stepper {
+      gap: 7px;
+    }
+    .stepper button {
+      width: 35px;
+    }
+    .chip-shell button.action {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+    #inspect {
+      gap: 8px;
+    }
+    #inspect label {
+      display: block;
+      width: 60%;
+    }
+    #inspect label:first-child {
+      width: 40%;
+    }
+    .chip-shell select {
+      margin-top: 5px;
+      width: 100%;
+      font-size: 13px;
+    }
+  }
+</style>
