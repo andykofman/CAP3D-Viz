@@ -8,14 +8,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cap3d_viz &mdash; CAP3D-Viz  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" /> 
@@ -171,6 +171,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser.__init__"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser.stats"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.stats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser.parse_blocks_streaming"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_blocks_streaming()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser.parse_complete"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_complete()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.parser.StreamingCap3DParser.parse_blocks_straming"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_blocks_straming()</span></code></a></li>
@@ -222,14 +223,13 @@
 <li class="toctree-l2"><a class="reference internal" href="cap3d_viz.html#module-cap3d_viz">Module contents</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block"><code class="docutils literal notranslate"><span class="pre">Block</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.__init__"><code class="docutils literal notranslate"><span class="pre">Block.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.vertices"><code class="docutils literal notranslate"><span class="pre">Block.vertices</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.bounds"><code class="docutils literal notranslate"><span class="pre">Block.bounds</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.center"><code class="docutils literal notranslate"><span class="pre">Block.center</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.vertices"><code class="docutils literal notranslate"><span class="pre">Block.vertices</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Block.volume"><code class="docutils literal notranslate"><span class="pre">Block.volume</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh"><code class="docutils literal notranslate"><span class="pre">CachedMesh</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.__init__"><code class="docutils literal notranslate"><span class="pre">CachedMesh.__init__()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.x"><code class="docutils literal notranslate"><span class="pre">CachedMesh.x</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.y"><code class="docutils literal notranslate"><span class="pre">CachedMesh.y</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.z"><code class="docutils literal notranslate"><span class="pre">CachedMesh.z</span></code></a></li>
@@ -241,19 +241,16 @@
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.center"><code class="docutils literal notranslate"><span class="pre">CachedMesh.center</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.volume"><code class="docutils literal notranslate"><span class="pre">CachedMesh.volume</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.bounds"><code class="docutils literal notranslate"><span class="pre">CachedMesh.bounds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.CachedMesh.__init__"><code class="docutils literal notranslate"><span class="pre">CachedMesh.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Layer.__init__"><code class="docutils literal notranslate"><span class="pre">Layer.__init__()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Layer.name"><code class="docutils literal notranslate"><span class="pre">Layer.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Layer.type"><code class="docutils literal notranslate"><span class="pre">Layer.type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Layer.__init__"><code class="docutils literal notranslate"><span class="pre">Layer.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement"><code class="docutils literal notranslate"><span class="pre">PolyElement</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.__init__"><code class="docutils literal notranslate"><span class="pre">PolyElement.__init__()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.bounds"><code class="docutils literal notranslate"><span class="pre">PolyElement.bounds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.center"><code class="docutils literal notranslate"><span class="pre">PolyElement.center</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.volume"><code class="docutils literal notranslate"><span class="pre">PolyElement.volume</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.name"><code class="docutils literal notranslate"><span class="pre">PolyElement.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.parent_name"><code class="docutils literal notranslate"><span class="pre">PolyElement.parent_name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.base"><code class="docutils literal notranslate"><span class="pre">PolyElement.base</span></code></a></li>
@@ -261,29 +258,33 @@
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.v2"><code class="docutils literal notranslate"><span class="pre">PolyElement.v2</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.hvector"><code class="docutils literal notranslate"><span class="pre">PolyElement.hvector</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.coordinates"><code class="docutils literal notranslate"><span class="pre">PolyElement.coordinates</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.bounds"><code class="docutils literal notranslate"><span class="pre">PolyElement.bounds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.center"><code class="docutils literal notranslate"><span class="pre">PolyElement.center</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.volume"><code class="docutils literal notranslate"><span class="pre">PolyElement.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.PolyElement.__init__"><code class="docutils literal notranslate"><span class="pre">PolyElement.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window"><code class="docutils literal notranslate"><span class="pre">Window</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.__init__"><code class="docutils literal notranslate"><span class="pre">Window.__init__()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.boundary_type"><code class="docutils literal notranslate"><span class="pre">Window.boundary_type</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.name"><code class="docutils literal notranslate"><span class="pre">Window.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.v1"><code class="docutils literal notranslate"><span class="pre">Window.v1</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.v2"><code class="docutils literal notranslate"><span class="pre">Window.v2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.boundary_type"><code class="docutils literal notranslate"><span class="pre">Window.boundary_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Window.__init__"><code class="docutils literal notranslate"><span class="pre">Window.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Task"><code class="docutils literal notranslate"><span class="pre">Task</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Task.__init__"><code class="docutils literal notranslate"><span class="pre">Task.__init__()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Task.capacitance_targets"><code class="docutils literal notranslate"><span class="pre">Task.capacitance_targets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.Task.__init__"><code class="docutils literal notranslate"><span class="pre">Task.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.__init__"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.__init__()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.blocks"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.blocks</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.poly_elements"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.poly_elements</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.layers"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.layers</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.window"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.window</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.task"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.task</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.stats"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.stats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParsedCap3DData.__init__"><code class="docutils literal notranslate"><span class="pre">ParsedCap3DData.__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.ParserState"><code class="docutils literal notranslate"><span class="pre">ParserState</span></code></a><ul>
@@ -310,20 +311,14 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.__init__"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.__init__()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.parse_blocks_straming"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_blocks_straming()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.stats"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.stats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.parse_blocks_streaming"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_blocks_streaming()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.parse_complete"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_complete()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.StreamingCap3DParser.parse_blocks_straming"><code class="docutils literal notranslate"><span class="pre">StreamingCap3DParser.parse_blocks_straming()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.__init__"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.__init__()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.apply_filters_to_figure"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.apply_filters_to_figure()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.clear_cache"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.clear_cache()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.create_interactive_dashboard"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.create_interactive_dashboard()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.create_optimized_visualization"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.create_optimized_visualization()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.export_to_html"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.export_to_html()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.filter_blocks"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.filter_blocks()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.load_data"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.load_data()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.max_blocks_display"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.max_blocks_display</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.blocks"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.blocks</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.poly_elements"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.poly_elements</span></code></a></li>
@@ -335,6 +330,13 @@
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.medium_colors"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.medium_colors</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.conductor_colors"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.conductor_colors</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.poly_colors"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.poly_colors</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.load_data"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.load_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.filter_blocks"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.filter_blocks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.apply_filters_to_figure"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.apply_filters_to_figure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.create_optimized_visualization"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.create_optimized_visualization()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.create_interactive_dashboard"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.create_interactive_dashboard()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.export_to_html"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.export_to_html()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.OptimizedCap3DVisualizer.clear_cache"><code class="docutils literal notranslate"><span class="pre">OptimizedCap3DVisualizer.clear_cache()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cap3d_viz.html#cap3d_viz.load_and_visualize"><code class="docutils literal notranslate"><span class="pre">load_and_visualize()</span></code></a></li>

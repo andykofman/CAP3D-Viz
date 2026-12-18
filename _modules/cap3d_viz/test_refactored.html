@@ -7,14 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cap3d_viz.test_refactored &mdash; CAP3D-Viz  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -71,12 +71,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for cap3d_viz.test_refactored</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Test script for the refactored enhanced_cache_memory module</span>
 
 <span class="sd">This script verifies that all functionality from the original module</span>
 <span class="sd">is preserved in the new modular structure.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
@@ -99,14 +99,14 @@
 <div class="viewcode-block" id="test_data_models">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_data_models">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_data_models</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that all data models work correctly&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing data models...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that all data models work correctly"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing data models..."</span><span class="p">)</span>
     
     <span class="c1"># Test Block</span>
     <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_block&quot;</span><span class="p">,</span>
-        <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
-        <span class="n">parent_name</span><span class="o">=</span><span class="s2">&quot;test_parent&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"test_block"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="s2">"medium"</span><span class="p">,</span>
+        <span class="n">parent_name</span><span class="o">=</span><span class="s2">"test_parent"</span><span class="p">,</span>
         <span class="n">base</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
         <span class="n">v1</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
         <span class="n">v2</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
@@ -114,8 +114,8 @@
         <span class="n">diel</span><span class="o">=</span><span class="mf">1.0</span>
     <span class="p">)</span>
     
-    <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;test_block&quot;</span>
-    <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;medium&quot;</span>
+    <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"test_block"</span>
+    <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"medium"</span>
     <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">volume</span> <span class="o">&gt;</span> <span class="mi">0</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">8</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
@@ -128,27 +128,27 @@
         <span class="n">i</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
         <span class="n">j</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
         <span class="n">k</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
-        <span class="n">block_type</span><span class="o">=</span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+        <span class="n">block_type</span><span class="o">=</span><span class="s2">"medium"</span><span class="p">,</span>
         <span class="n">block_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
         <span class="n">volume</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
         <span class="n">bounds</span><span class="o">=</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
     <span class="p">)</span>
     
-    <span class="k">assert</span> <span class="n">cached_mesh</span><span class="o">.</span><span class="n">block_type</span> <span class="o">==</span> <span class="s2">&quot;medium&quot;</span>
+    <span class="k">assert</span> <span class="n">cached_mesh</span><span class="o">.</span><span class="n">block_type</span> <span class="o">==</span> <span class="s2">"medium"</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cached_mesh</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     
     <span class="c1"># Test other data models</span>
-    <span class="n">layer</span> <span class="o">=</span> <span class="n">Layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_layer&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;interconnect&quot;</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">layer</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;test_layer&quot;</span>
+    <span class="n">layer</span> <span class="o">=</span> <span class="n">Layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"test_layer"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"interconnect"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">layer</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"test_layer"</span>
     
-    <span class="n">window</span> <span class="o">=</span> <span class="n">Window</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_window&quot;</span><span class="p">,</span> <span class="n">v1</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v2</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-    <span class="k">assert</span> <span class="n">window</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;test_window&quot;</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="n">Window</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"test_window"</span><span class="p">,</span> <span class="n">v1</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v2</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">window</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"test_window"</span>
     
-    <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="p">(</span><span class="n">capacitance_targets</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;conductor1&quot;</span><span class="p">,</span> <span class="s2">&quot;conductor2&quot;</span><span class="p">])</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="p">(</span><span class="n">capacitance_targets</span><span class="o">=</span><span class="p">[</span><span class="s2">"conductor1"</span><span class="p">,</span> <span class="s2">"conductor2"</span><span class="p">])</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">capacitance_targets</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
     
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ All data models working correctly&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ All data models working correctly"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -156,8 +156,8 @@
 <div class="viewcode-block" id="test_parser">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_parser">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_parser</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that the parser works correctly&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing parser...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that the parser works correctly"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing parser..."</span><span class="p">)</span>
     
     <span class="c1"># Test ParserState</span>
     <span class="n">state</span> <span class="o">=</span> <span class="n">ParserState</span><span class="p">()</span>
@@ -166,12 +166,12 @@
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">state</span><span class="o">.</span><span class="n">in_poly</span>
     
     <span class="c1"># Test StreamingCap3DParser initialization</span>
-    <span class="c1"># Note: We can&#39;t test actual parsing without a real file, but we can test initialization</span>
-    <span class="n">parser</span> <span class="o">=</span> <span class="n">StreamingCap3DParser</span><span class="p">(</span><span class="s2">&quot;dummy_file.cap3d&quot;</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">parser</span><span class="o">.</span><span class="n">file_path</span> <span class="o">==</span> <span class="s2">&quot;dummy_file.cap3d&quot;</span>
-    <span class="k">assert</span> <span class="n">parser</span><span class="o">.</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;total_blocks&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="c1"># Note: We can't test actual parsing without a real file, but we can test initialization</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">StreamingCap3DParser</span><span class="p">(</span><span class="s2">"dummy_file.cap3d"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">parser</span><span class="o">.</span><span class="n">file_path</span> <span class="o">==</span> <span class="s2">"dummy_file.cap3d"</span>
+    <span class="k">assert</span> <span class="n">parser</span><span class="o">.</span><span class="n">stats</span><span class="p">[</span><span class="s1">'total_blocks'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
     
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ Parser components working correctly&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ Parser components working correctly"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -179,8 +179,8 @@
 <div class="viewcode-block" id="test_visualizer">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_visualizer">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_visualizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that the visualizer works correctly&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing visualizer...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that the visualizer works correctly"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing visualizer..."</span><span class="p">)</span>
     
     <span class="c1"># Test OptimizedCap3DVisualizer initialization</span>
     <span class="n">visualizer</span> <span class="o">=</span> <span class="n">OptimizedCap3DVisualizer</span><span class="p">(</span><span class="n">max_blocks_display</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
@@ -201,7 +201,7 @@
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">visualizer</span><span class="o">.</span><span class="n">_cached_meshes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">_mesh_cache_valid</span>
     
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ Visualizer components working correctly&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ Visualizer components working correctly"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -209,16 +209,16 @@
 <div class="viewcode-block" id="test_utility_functions">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_utility_functions">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_utility_functions</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that utility functions work correctly&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing utility functions...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that utility functions work correctly"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing utility functions..."</span><span class="p">)</span>
     
-    <span class="c1"># Test function signatures (we can&#39;t test actual execution without files)</span>
+    <span class="c1"># Test function signatures (we can't test actual execution without files)</span>
     <span class="c1"># But we can verify they exist and are callable</span>
     <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">load_and_visualize</span><span class="p">)</span>
     <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">quick_preview</span><span class="p">)</span>
     <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">create_interactive_dashboard</span><span class="p">)</span>
     
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ Utility functions accessible&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ Utility functions accessible"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -226,15 +226,15 @@
 <div class="viewcode-block" id="test_imports">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_imports">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_imports</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that all imports work correctly&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing imports...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that all imports work correctly"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing imports..."</span><span class="p">)</span>
     
     <span class="c1"># Test that we can import everything from the main module</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">cap3d_viz</span>  <span class="c1"># noqa: F401</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ All imports working correctly&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ All imports working correctly"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ Import error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Import error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span>
     
     <span class="k">return</span> <span class="kc">True</span></div>
@@ -244,24 +244,24 @@
 <div class="viewcode-block" id="test_module_structure">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.test_module_structure">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_module_structure</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test that the module structure is correct&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing module structure...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Test that the module structure is correct"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing module structure..."</span><span class="p">)</span>
     
     <span class="c1"># Check that the module has the expected attributes</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">cap3d_viz</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ecm</span>
     
     <span class="n">expected_attributes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;Block&#39;</span><span class="p">,</span> <span class="s1">&#39;CachedMesh&#39;</span><span class="p">,</span> <span class="s1">&#39;Layer&#39;</span><span class="p">,</span> <span class="s1">&#39;PolyElement&#39;</span><span class="p">,</span> <span class="s1">&#39;Window&#39;</span><span class="p">,</span> <span class="s1">&#39;Task&#39;</span><span class="p">,</span> <span class="s1">&#39;ParsedCap3DData&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;ParserState&#39;</span><span class="p">,</span> <span class="s1">&#39;StreamingCap3DParser&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;OptimizedCap3DVisualizer&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;load_and_visualize&#39;</span><span class="p">,</span> <span class="s1">&#39;quick_preview&#39;</span><span class="p">,</span> <span class="s1">&#39;create_interactive_dashboard&#39;</span>
+        <span class="s1">'Block'</span><span class="p">,</span> <span class="s1">'CachedMesh'</span><span class="p">,</span> <span class="s1">'Layer'</span><span class="p">,</span> <span class="s1">'PolyElement'</span><span class="p">,</span> <span class="s1">'Window'</span><span class="p">,</span> <span class="s1">'Task'</span><span class="p">,</span> <span class="s1">'ParsedCap3DData'</span><span class="p">,</span>
+        <span class="s1">'ParserState'</span><span class="p">,</span> <span class="s1">'StreamingCap3DParser'</span><span class="p">,</span>
+        <span class="s1">'OptimizedCap3DVisualizer'</span><span class="p">,</span>
+        <span class="s1">'load_and_visualize'</span><span class="p">,</span> <span class="s1">'quick_preview'</span><span class="p">,</span> <span class="s1">'create_interactive_dashboard'</span>
     <span class="p">]</span>
     
     <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">expected_attributes</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ecm</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✓ </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s2"> available&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s2"> available"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s2"> missing&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s2"> missing"</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
     
     <span class="k">return</span> <span class="kc">True</span></div>
@@ -271,8 +271,8 @@
 <div class="viewcode-block" id="main">
 <a class="viewcode-back" href="../../cap3d_viz.html#cap3d_viz.test_refactored.main">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run all tests&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Testing Refactored Enhanced Cache Memory Module ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Run all tests"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"=== Testing Refactored Enhanced Cache Memory Module ===</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
     
     <span class="n">tests</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">test_imports</span><span class="p">,</span>
@@ -291,22 +291,22 @@
             <span class="k">if</span> <span class="n">test</span><span class="p">():</span>
                 <span class="n">passed</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> failed&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> failed"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> failed with error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> failed with error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Test Results: </span><span class="si">{</span><span class="n">passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> tests passed ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Test Results: </span><span class="si">{</span><span class="n">passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> tests passed ==="</span><span class="p">)</span>
     
     <span class="k">if</span> <span class="n">passed</span> <span class="o">==</span> <span class="n">total</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🎉 All tests passed! The refactored module is working correctly.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"🎉 All tests passed! The refactored module is working correctly."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;❌ Some tests failed. Please check the implementation.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Some tests failed. Please check the implementation."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span></div>
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">success</span> <span class="o">=</span> <span class="n">main</span><span class="p">()</span>
 </pre></div>
 
